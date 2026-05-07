@@ -1,23 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+
+// CSS IMPORTS
+import 'bootstrap/dist/css/bootstrap.min.css';
+import './App.css'; 
+
+// PAGE IMPORTS
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import StudentDashboard from './pages/StudentDashboard'; // (Admission Form)
+import AdminDashboard from './pages/AdminDashboard';     // (User Details Table)
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-container">
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/register" element={<Register />} />
+        
+        {/* We use the same Login component for both roles */}
+        <Route path="/login/student" element={<Login />} />
+        <Route path="/login/admin" element={<Login />} />
+        
+        {/* DIFFERENT DASHBOARDS FOR DIFFERENT ROLES */}
+        <Route path="/student-db" element={<StudentDashboard />} /> 
+        <Route path="/admin-db" element={<AdminDashboard />} />     
+      </Routes>
     </div>
   );
 }
